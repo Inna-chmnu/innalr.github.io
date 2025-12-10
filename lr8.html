@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Game</title>
+<style>
+       body { 
+        text-align: center;
+        margin: 20px;
+    }
+
+    #game {
+        display: flex;
+        justify-content: center; 
+        gap: 50px; 
+        flex-wrap: wrap; 
+        margin-top: 30px;
+    }
+
+    .game_play {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .circle {
+        width: 300px; 
+        height: 300px; 
+        border-radius: 50%;
+        background: rgb(207, 141, 209); 
+        display: flex;
+        align-items: center; 
+        justify-content: center;
+        font-size: 32px; 
+        margin: 10px 0;
+    }
+
+    #random_number {
+        padding: 15px 40px;
+        background: rgb(180, 152, 178); 
+        border: none; 
+        border-radius: 20px;
+        font-size: 20px; 
+        cursor: pointer;
+        margin-top: 30px;
+    }
+
+    @media (max-width: 500px) {
+        #game {
+            flex-direction: column; 
+            gap: 20px;
+        }
+    }
+</style>
+</head>
+<body>
+<h2 id="username"></h2>
+
+<div id="game">
+    <div class="game_play">
+        <h3>User <span id="userWin">0</span></h3>
+        <div id="userScd" class="circle">0</div>
+    </div>
+
+    <div class="game_play">
+        <h3>Computer <span id="comuterWin">0</span></h3>
+        <div id="comuterScd" class="circle">0</div>
+    </div>
+</div>
+<button id="random_number">START</button>
+<script>
+    let name = prompt("Введіть ім'я:") || "User";
+document.getElementById("username").textContent = "Гравець: " + name;
+
+let userWin = 0;
+let comuterWin = 0;
+
+function stopGame() {
+    userWin = 0;
+    comuterWin = 0;
+
+    document.getElementById("userWin").textContent = 0;
+    document.getElementById("comuterWin").textContent = 0;
+
+    document.getElementById("userScd").textContent = 0;
+    document.getElementById("comuterScd").textContent = 0;
+
+    alert("Гра почнеться знову!");
+}
+
+document.getElementById("random_number").onclick = function () {
+
+    let user = Math.floor(Math.random() * 10) + 1;
+    let comuter = Math.floor(Math.random() * 10) + 1;
+
+    document.getElementById("userScd").textContent = user;
+    document.getElementById("comuterScd").textContent = comuter;
+
+    if (user > comuter) {
+        userWin++;
+    } else if (comuter > user) {
+        comuterWin++;
+    }
+
+    document.getElementById("userWin").textContent = userWin;
+    document.getElementById("comuterWin").textContent = comuterWin;
+
+    if (userWin === 3) {
+        alert(name + " переміг!");
+        stopGame();
+    }
+    if (comuterWin === 3) {
+        alert("Комп’ютер переміг!");
+        stopGame();
+    }
+};
+</script>
+</body>
+</html>
+

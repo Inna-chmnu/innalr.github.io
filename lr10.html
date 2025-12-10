@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторна робота №10</title>
+<style>
+    body {
+    text-align: center;
+    background-image: url("background.jpg");
+    }
+#generate {
+    background: #00cc00;
+    color: white;
+    padding: 15px 40px;
+    font-size: 22px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    margin: 20px;
+    }
+
+.slot {
+    width: 480px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 150px);
+    grid-template-rows: repeat(3, 150px);
+    grid-gap: 10px;
+}
+
+.slot img {
+    width: 150px;
+    height: 150px;
+    border: 4px solid rgb(0, 255, 98);
+    box-shadow: 0 0 15px rgba(10, 85, 3, 0.7);
+    background: #fff;
+}
+
+#message {
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 15px;
+    color: rgb(0, 255, 98);
+    }
+h2, h3 {
+    color: rgb(0, 255, 98);
+}
+@media (max-width: 480px) {
+    #generate {
+        padding: 12px 25px;
+        font-size: 18px;
+    }
+
+    .slot {
+        grid-gap: 5px;
+    }
+
+    #message {
+        font-size: 18px;
+    }
+}
+</style>
+</head>
+<body>
+<h2 id="username"></h2>
+<h3 id="sproba">Спроба 1 з 3</h3>
+<button id="generate">Generate</button>
+<div class="slot">
+    <img id="img1">
+    <img id="img11">
+    <img id="img12">
+    <img id="img2">
+    <img id="img21">
+    <img id="img22">
+    <img id="img3">
+    <img id="img31">
+    <img id="img32">
+</div>
+<div id="message"></div>
+<script>
+    const slots = [
+    {id: "img1", img: "1.png"},
+    {id: "img11", img: "2.png"},
+    {id: "img12", img: "3.png"},
+    {id: "img2", img: "1.1.png"},
+    {id: "img21", img: "1.2.png"},
+    {id: "img22", img: "2.1.png"},
+    {id: "img3", img: "2.2.png"},
+    {id: "img31", img: "3.1.png"},
+    {id: "img32", img: "3.2.png"}
+];
+
+const images = slots.map(s => s.img);
+
+let user = prompt("Введіть ім'я:");
+if (!user) user = "User";
+document.getElementById("username").innerHTML = user;
+
+let sproba = 1;
+document.getElementById("sproba").innerText = `Спроба ${sproba} з 3`;
+
+function spinAnimation() {
+    let time = setInterval(() => {
+        slots.forEach(slot => {
+            let r = Math.floor(Math.random() * images.length);
+            document.getElementById(slot.id).src = images[r];
+        });
+    }, 80);
+    return time;
+}
+
+document.getElementById("generate").onclick = function () {
+    if (sproba > 3) return;
+
+    let anim = spinAnimation();
+
+    setTimeout(() => {
+        clearInterval(anim);
+
+        let savefimg = [];
+        for (let row = 0; row < 3; row++) {
+            let massimg = [...images];
+            let rowImg = [];
+            for (let col = 0; col < 3; col++) {
+                let index = Math.floor(Math.random() * massimg.length);
+                rowImg.push(massimg[index]);
+                massimg.splice(index, 1);
+            }
+            savefimg.push(rowImg);
+        }
+
+        let k = 0;
+        slots.forEach(slot => {
+            let r = Math.floor(k / 3);
+            let c = k % 3;
+            document.getElementById(slot.id).src = savefimg[r][c];
+            k++;
+        });
+
+        let win =
+            (savefimg[0][0] === savefimg[0][1] && savefimg[0][1] === savefimg[0][2]) ||
+            (savefimg[1][0] === savefimg[1][1] && savefimg[1][1] === savefimg[1][2]) ||
+            (savefimg[2][0] === savefimg[2][1] && savefimg[2][1] === savefimg[2][2]);
+
+        if (win) {
+            document.getElementById("message").innerHTML = "WINNER!!!";
+            document.getElementById("generate").disabled = true;
+            return;
+        }
+
+        sproba++;
+        if (sproba <= 3) {
+            document.getElementById("sproba").innerText = `Спроба ${sproba} з 3`;
+        }
+
+        if (sproba > 3) {
+            document.getElementById("message").innerHTML = "LOSER!!!";
+            document.getElementById("generate").disabled = true;
+        }
+
+    }, 1000);
+};
+</script>
+</body>
+</html>
